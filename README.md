@@ -1,21 +1,22 @@
-# Sys-EncounterBot.NET
+# SwSh RaidBot
 ![License](https://img.shields.io/badge/License-AGPLv3-blue.svg)
 
 ## Disclaimer:
 I am doing this project for personal use and, above all, as a learning tool. Some bots are a proof of concept and they may work for me but not for you. If you run into any problems or have any suggestions, feel free to contact me, but please note that I may not be able to offer the support you are looking for. This is by no means a polished product.
 ## Support:
-For support on setting up your own instance of Sys-EncounterBot.NET, feel free to [join my Discord](https://discord.gg/yWveAjKbKt)!
+For support on setting up your own instance of Sys-EncounterBot.NET, feel free to [join my Discord](https://discord.gg/FnAGV4pb2k)!
 This fork is not maintained by the PKHeX Dev server.
 
-[<img src="https://canary.discordapp.com/api/guilds/693083823197519873/widget.png?style=banner2">](https://discord.gg/yWveAjKbKt)
+[<img src="https://canary.discordapp.com/api/guilds/1375740071843598466/widget.png?style=banner2">](https://discord.gg/FnAGV4pb2k)
 
-Refer to the [Release section](https://github.com/Manu098vm/Sys-EncounterBot.NET/releases) to download the latest release.
-The hunting guides are in the [Wiki](https://github.com/Manu098vm/Sys-EncounterBot.NET/wiki).
+Refer to the [Release section](https://github.com/ThatOneCrab/SWSH-RaidBot/releases) to download the latest release.
 
-The Sys-EncounterBot allows to hunt and reset for almost all the Pokémon encounters in the core games for Nintendo Switch.
+The EncounterBot allows to hunt and reset for almost all the Pokémon encounters in the core games for Nintendo Switch.
 Check the [Wiki](https://github.com/Manu098vm/Sys-EncounterBot.NET/wiki) for a detailed explaination on what these bots can do.
 
 ## Credits
+
+[Manu098vm]([https://github.com/olliz0r](https://github.com/Manu098vm)) Maker of the original programs in here.
 
 [olliz0r](https://github.com/olliz0r) and [berichan](https://github.com/berichan) for [sys-botbase](https://github.com/olliz0r/sys-botbase)
 
