@@ -31,6 +31,9 @@ namespace SysBot.Pokemon
         [Category(Lair), Description("Lair Rewards Screen (CurrentScreen).")]
         public string LairRewardsScreenValue { get; set; } = "0x00008DC0";
 
+        [Category(Lair), Description("Pok\u00e9mon Summary screen (MiscScreen). When this shows up mid-battle the bot presses B to get back to the move menu. Leave empty to disable. If the bot gets stuck in the summary, the log prints the current screen value so you can enter it here.")]
+        public string LairSummaryScreenValue { get; set; } = string.Empty;
+
         public static ushort Parse(string? text, ushort fallback)
         {
             var value = text?.Trim() ?? string.Empty;

@@ -31,6 +31,9 @@ namespace SysBot.Pokemon
         [Category("Online"), Description("Time in seconds to wait for internet connection when going online.")]
         public int ConnectionWaitTime { get; set; } = 15;
 
+        [Category("Online"), Description("Failsafe: if a raid is still running this many minutes after it started, close and restart the game so the bot can't stay stuck. Set to 0 to disable.")]
+        public int RaidTimeLimitMinutes { get; set; } = 40;
+
         [Category("Max Lair"), Description("Reset the caught flag of every Legendary before each raid, so they can keep being hunted after one is caught.")]
         public bool ResetLegendaryCaughtFlag { get; set; } = true;
 

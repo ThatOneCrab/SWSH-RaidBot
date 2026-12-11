@@ -219,6 +219,13 @@ namespace SysBot.Pokemon
             }
         }
 
+        private async Task RestartGameAfterTimeout(CancellationToken token)
+        {
+            await CloseGame(Hub.Config, token).ConfigureAwait(false);
+            await StartGame(Hub.Config, token).ConfigureAwait(false);
+            Log("Game restarted. Going back to hosting raids.");
+        }
+
         // Reads the first rental slot once. Returns null when it doesn't hold a valid Pokemon.
         private async Task<PK8?> ReadRentalOnce(CancellationToken token)
         {
@@ -482,8 +489,31 @@ namespace SysBot.Pokemon
 
             Log("Online raid battle sequence started.");
             await EnsureInstantKillDisabled(token).ConfigureAwait(false);
+
+            // Failsafe: this timer starts when the raid starts. If the raid is still going after the limit, restart the game so we can't stay stuck.
+            Stopwatch raidStopwatch = new();
+            raidStopwatch.Start();
+            var raidLimitMs = Hub.Config.SWSH_MaxLairOnline.RaidTimeLimitMinutes * 60_000L;
+
             while (!(await IsInLairEndList(token).ConfigureAwait(false) || lost || token.IsCancellationRequested))
             {
+                if (raidLimitMs > 0 && raidStopwatch.ElapsedMilliseconds > raidLimitMs)
+                {
+                    Log($"The raid has been running for over {Hub.Config.SWSH_MaxLairOnline.RaidTimeLimitMinutes} minutes. Restarting the game to avoid getting stuck.");
+                    await RestartGameAfterTimeout(token).ConfigureAwait(false);
+                    return;
+                }
+
+                var summaryScreen = Hub.Config.SWSH_MaxLairOnline.LairScreenValues.LairSummaryScreenValue;
+                if (inBattle && !string.IsNullOrWhiteSpace(summaryScreen) && await IsLairMiscScreen(LairScreenValues.Parse(summaryScreen, 0), token).ConfigureAwait(false))
+                {
+                    // A player left, so the forced move timer is gone and the game can stay on the summary. B backs out of it.
+                    Log("In the Pok\u00e9mon summary, backing out to the move menu.");
+                    await Click(B, 1_000, token).ConfigureAwait(false);
+                    moveChosen = false;
+                    battleStopwatch.Restart();
+                    continue;
+                }
                 var catchScreen = LairScreenValues.Parse(Hub.Config.SWSH_MaxLairOnline.LairScreenValues.LairCatchScreenValue, 0x03C9);
                 if (await IsLairMiscScreen(catchScreen, token).ConfigureAwait(false))
                 {
@@ -559,6 +589,9 @@ namespace SysBot.Pokemon
                 {
                     if (battleStopwatch.ElapsedMilliseconds > 20_000)
                     {
+                        // Log the current screen values so the Pok\u00e9mon summary value can be found and entered in the settings.
+                        var miscValue = BitConverter.ToUInt16(await SwitchConnection.ReadBytesMainAsync(LairMiscScreenOffset, 2, token).ConfigureAwait(false), 0);
+                        Log($"Stuck in battle for 20 seconds. Current screen value: 0x{miscValue:X4}.");
                         Log("Stuck in battle, trying to change move.");
                         for (int j = 0; j < 50; j++)
                             await Click(B, 0_100, token).ConfigureAwait(false);
