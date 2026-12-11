@@ -19,7 +19,7 @@ namespace SysBot.Pokemon
         [Category(Lair), Description("Lair Dmax Band Animation (MiscScreen).")]
         public string LairDmaxValue { get; set; } = "0x00000B8B";
 
-        [Category(Lair), Description("Lair Battle Menu (MiscScreen).")]
+        [Category(Lair), Description("Lair Main Battle Menu (MiscScreen). The menu with Fight, Pokemon, Bag and Run. The bot backs out of the Pokemon summary until this shows, then opens Fight.")]
         public string LairBattleMenuValue { get; set; } = "0x0000032E";
 
         [Category(Lair), Description("Lair Move Selection (MiscScreen).")]
@@ -31,8 +31,8 @@ namespace SysBot.Pokemon
         [Category(Lair), Description("Lair Rewards Screen (CurrentScreen).")]
         public string LairRewardsScreenValue { get; set; } = "0x00008DC0";
 
-        [Category(Lair), Description("Pok\u00e9mon Summary screen (MiscScreen). When this shows up mid-battle the bot presses B to get back to the move menu. Leave empty to disable. If the bot gets stuck in the summary, the log prints the current screen value so you can enter it here.")]
-        public string LairSummaryScreenValue { get; set; } = string.Empty;
+        [Category(Lair), Description("Lair Pokemon Summary (MiscScreen). Shown when the summary button is opened in battle. The bot backs out of it to the move menu.")]
+        public string LairSummaryScreenValue { get; set; } = "0x0000048F";
 
         public static ushort Parse(string? text, ushort fallback)
         {

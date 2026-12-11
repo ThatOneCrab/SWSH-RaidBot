@@ -507,9 +507,33 @@ namespace SysBot.Pokemon
                 var summaryScreen = Hub.Config.SWSH_MaxLairOnline.LairScreenValues.LairSummaryScreenValue;
                 if (inBattle && !string.IsNullOrWhiteSpace(summaryScreen) && await IsLairMiscScreen(LairScreenValues.Parse(summaryScreen, 0), token).ConfigureAwait(false))
                 {
-                    // A player left, so the forced move timer is gone and the game can stay on the summary. B backs out of it.
-                    Log("In the Pok\u00e9mon summary, backing out to the move menu.");
-                    await Click(B, 1_000, token).ConfigureAwait(false);
+                    // A player left, so the forced move timer is gone and the game can stay on the summary.
+                    // Press B until the main battle menu (Fight / Pokemon / Bag / Run) is showing, then open Fight.
+                    Log("In the Pok\u00e9mon summary, backing out to the battle menu.");
+                    var battleMenu = LairScreenValues.Parse(Hub.Config.SWSH_MaxLairOnline.LairScreenValues.LairBattleMenuValue, 0x032E);
+                    var backedOut = false;
+                    for (var b = 0; b < 15 && !token.IsCancellationRequested; b++)
+                    {
+                        await Click(B, 0_700, token).ConfigureAwait(false);
+                        if (await IsLairMiscScreen(battleMenu, token).ConfigureAwait(false))
+                        {
+                            backedOut = true;
+                            break;
+                        }
+                    }
+
+                    if (!backedOut)
+                    {
+                        Log("Did not reach the battle menu after backing out of the summary, trying again.");
+                        battleStopwatch.Restart();
+                        continue;
+                    }
+
+                    // The cursor is on the entry under Fight, so Up goes to Fight and A opens the moves.
+                    await Click(DUP, 0_500, token).ConfigureAwait(false);
+                    await Click(A, 1_000, token).ConfigureAwait(false);
+
+                    // The move menu keeps the cursor on the last move used, so moveCursor is left as it was.
                     moveChosen = false;
                     battleStopwatch.Restart();
                     continue;
@@ -596,8 +620,13 @@ namespace SysBot.Pokemon
                         for (int j = 0; j < 50; j++)
                             await Click(B, 0_100, token).ConfigureAwait(false);
                         // B backs out of the move selection: A reopens the move menu, Down changes the move, A picks it
-                        await Click(A, 0_800, token).ConfigureAwait(false);
-                        await Click(DDOWN, 0_500, token).ConfigureAwait(false);
+                        await Click(A, 1_000, token).ConfigureAwait(false);
+                        // Only press Down when the move menu is open. On the battle menu it would move to the Pokemon entry and open the summary.
+                        if (await IsLairMiscScreen(LairScreenValues.Parse(Hub.Config.SWSH_MaxLairOnline.LairScreenValues.LairMovesMenuValue, 0x0387), token).ConfigureAwait(false))
+                        {
+                            await Click(DDOWN, 0_500, token).ConfigureAwait(false);
+                            moveCursor = (moveCursor + 1) % 4;
+                        }
                         await Click(A, 0_800, token).ConfigureAwait(false);
                         battleStopwatch.Restart();
                     }
@@ -817,18 +846,25 @@ namespace SysBot.Pokemon
                 best = Array.IndexOf(weight, weight.Max());
             }
 
-            var count = Math.Max(1, player.Moves.Count(z => z != 0));
-            var presses = (((best - moveCursor) % count) + count) % count;
-            Log($"Selecting {LairMoveData.GetMoveName(player.Moves[best])}{(dynamax ? " (Dynamax)" : string.Empty)}.");
+            // Only press anything while the move menu is really open. On the battle menu a Down press moves to the Pokemon entry, which leads into the summary.
+            var movesScreen = LairScreenValues.Parse(Hub.Config.SWSH_MaxLairOnline.LairScreenValues.LairMovesMenuValue, 0x0387);
+            if (!await IsLairMiscScreen(movesScreen, token).ConfigureAwait(false))
+            {
+                Log("The move menu is not open, not pressing anything.");
+                return false;
+            }
 
-            for (var i = 0; i < presses; i++)
-                await Click(DDOWN, 0_300, token).ConfigureAwait(false);
+            // Move straight to the wanted move with Up or Down so the number of presses never depends on the menu wrapping around.
+            var steps = best - moveCursor;
+            Log($"Selecting {LairMoveData.GetMoveName(player.Moves[best])}{(dynamax ? " (Dynamax)" : string.Empty)} (slot {best + 1}, cursor on slot {moveCursor + 1}).");
+
+            for (var i = 0; i < Math.Abs(steps); i++)
+                await Click(steps > 0 ? DDOWN : DUP, 0_300, token).ConfigureAwait(false);
 
             moveCursor = best;
             await Click(A, 1_500, token).ConfigureAwait(false);
 
             // If the move menu is still open the move was rejected.
-            var movesScreen = LairScreenValues.Parse(Hub.Config.SWSH_MaxLairOnline.LairScreenValues.LairMovesMenuValue, 0x0387);
             if (await IsLairMiscScreen(movesScreen, token).ConfigureAwait(false))
             {
                 Log($"{LairMoveData.GetMoveName(player.Moves[best])} cannot be executed, trying to select a different move.");
