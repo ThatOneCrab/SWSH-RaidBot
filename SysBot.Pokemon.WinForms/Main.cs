@@ -42,8 +42,9 @@ namespace SysBot.Pokemon.WinForms
 
             RTB_Logs.MaxLength = 32_767; // character length
             LoadControls();
-            Text = $"{Text} ({Config.Mode})";
+            Text = $"SWSH RaidBot v{System.Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString(3)} ({Config.Mode})";
             Task.Run(BotMonitor);
+            Shown += async (_, _) => await UpdateChecker.CheckAsync(this).ConfigureAwait(true);
         }
 
         private static IPokeBotRunner GetRunner(ProgramConfig cfg) => cfg.Mode switch
@@ -74,9 +75,17 @@ namespace SysBot.Pokemon.WinForms
             }
         }
 
+        private void CB_Theme_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            var dark = CB_Theme.SelectedIndex == 1;
+            Config.DarkMode = dark;
+            ThemeManager.Apply(this, dark);
+        }
+
         private void LoadControls()
         {
             MinimumSize = Size;
+            CB_Theme.SelectedIndex = Config.DarkMode ? 1 : 0;
             PG_Hub.SelectedObject = RunningEnvironment.Config;
 
             var routines = ((PokeRoutineType[])Enum.GetValues(typeof(PokeRoutineType))).Where(z => RunningEnvironment.SupportsRoutine(z));

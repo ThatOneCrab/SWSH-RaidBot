@@ -16,8 +16,9 @@ namespace SysBot.Pokemon.Discord
     // Copyright 2017, Christopher F. <foxbot@protonmail.com>
     public class InfoModule : ModuleBase<SocketCommandContext>
     {
-        private const string detail = "I am an open-source Discord bot powered by PKHeX.Core and other open-source software.";
-        private const string repo = "https://github.com/kwsch/SysBot.NET";
+        private const string detail = "This is a project made by Crab.";
+        private const string repo = "https://github.com/ThatOneCrab/SWSH-RaidBot";
+        private const string imageUrl = "https://media.discordapp.net/attachments/1234791557396172874/1583086670763528263/ddj7s7c-3e2765eb-f432-4039-a034-6cb55aa7d563.png?ex=6b251bda&is=6b23ca5a&hm=924403bc577e4e19284f0b775352b4b4fc4ede8a8a5da56ea2fb92340b4723a5&format=webp&quality=lossless&width=1024&height=1024";
 
         [Command("info")]
         [Alias("about", "whoami", "owner")]
@@ -29,6 +30,7 @@ namespace SysBot.Pokemon.Discord
             {
                 Color = new Color(114, 137, 218),
                 Description = detail,
+                ImageUrl = imageUrl,
             };
 
             builder.AddField("Info",
@@ -50,7 +52,7 @@ namespace SysBot.Pokemon.Discord
                 $"- {Format.Bold("Users")}: {Context.Client.Guilds.Sum(g => g.MemberCount)}\n"
                 );
 
-            await ReplyAsync("Here's a bit about me!", embed: builder.Build()).ConfigureAwait(false);
+            await ReplyAsync(embed: builder.Build()).ConfigureAwait(false);
         }
 
         private static string GetUptime() => (DateTime.Now - Process.GetCurrentProcess().StartTime).ToString(@"dd\.hh\:mm\:ss");

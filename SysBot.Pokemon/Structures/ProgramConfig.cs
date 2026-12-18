@@ -5,6 +5,7 @@ namespace SysBot.Pokemon
     public class ProgramConfig : BotList<PokeBotState>
     {
         public ProgramMode Mode { get; set; } = ProgramMode.Switch;
+        public bool DarkMode { get; set; }
         public PokeBotHubConfig Hub { get; set; } = new();
     }
 

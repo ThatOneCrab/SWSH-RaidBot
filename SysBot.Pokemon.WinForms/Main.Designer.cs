@@ -43,6 +43,7 @@ namespace SysBot.Pokemon.WinForms
             this.Tab_Logs = new System.Windows.Forms.TabPage();
             this.RTB_Logs = new System.Windows.Forms.RichTextBox();
             this.B_Stop = new System.Windows.Forms.Button();
+            this.CB_Theme = new System.Windows.Forms.ComboBox();
             this.B_Start = new System.Windows.Forms.Button();
             this.TC_Main.SuspendLayout();
             this.Tab_Bots.SuspendLayout();
@@ -188,6 +189,18 @@ namespace SysBot.Pokemon.WinForms
             this.RTB_Logs.TabIndex = 0;
             this.RTB_Logs.Text = "";
             // 
+            // CB_Theme
+            // 
+            this.CB_Theme.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.CB_Theme.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.CB_Theme.FormattingEnabled = true;
+            this.CB_Theme.Items.AddRange(new object[] { "Light Mode", "Dark Mode" });
+            this.CB_Theme.Location = new System.Drawing.Point(322, 0);
+            this.CB_Theme.Name = "CB_Theme";
+            this.CB_Theme.Size = new System.Drawing.Size(84, 21);
+            this.CB_Theme.TabIndex = 2;
+            this.CB_Theme.SelectedIndexChanged += new System.EventHandler(this.CB_Theme_SelectedIndexChanged);
+            // 
             // B_Stop
             // 
             this.B_Stop.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -215,13 +228,14 @@ namespace SysBot.Pokemon.WinForms
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(553, 391);
+            this.Controls.Add(this.CB_Theme);
             this.Controls.Add(this.B_Stop);
             this.Controls.Add(this.B_Start);
             this.Controls.Add(this.TC_Main);
             this.Icon = global::SysBot.Pokemon.WinForms.Properties.Resources.icon;
             this.Name = "Main";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "SWSH RaidBot 1.0.1";
+            this.Text = "SWSH RaidBot v1.0.2";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Main_FormClosing);
             this.TC_Main.ResumeLayout(false);
             this.Tab_Bots.ResumeLayout(false);
@@ -240,6 +254,7 @@ namespace SysBot.Pokemon.WinForms
         private System.Windows.Forms.RichTextBox RTB_Logs;
         private System.Windows.Forms.TabPage Tab_Hub;
         private System.Windows.Forms.PropertyGrid PG_Hub;
+        private System.Windows.Forms.ComboBox CB_Theme;
         private System.Windows.Forms.Button B_Stop;
         private System.Windows.Forms.Button B_Start;
         private System.Windows.Forms.TextBox TB_IP;
