@@ -60,6 +60,7 @@ namespace SysBot.Pokemon
         }
 
         private int completedAdventures;
+        private uint? detectedSpeciesOffset;
         private string hostName = string.Empty;
         private const uint standardDemage = 0x7900E808;
         private const uint alteredDemage = 0x7900E81F;
@@ -106,6 +107,7 @@ namespace SysBot.Pokemon
             }
             else
             {
+                detectedSpeciesOffset = pathOffset;
                 Log($"Species injection enabled. Offset: 0x{pathOffset:X}");
             }
 
@@ -271,6 +273,8 @@ namespace SysBot.Pokemon
         {
             await NotifyRequester(request, $"Your raid for **{requestedSpecies}** is starting! I'm getting the lobby ready, your code will follow in a moment.").ConfigureAwait(false);
 
+            lairBoss = null;
+
             // Ensure we're online by connecting to the internet FIRST
             await EnsureInstantKillDisabled(token).ConfigureAwait(false);
             Log("Connecting to the internet for online raid...");
@@ -299,8 +303,14 @@ namespace SysBot.Pokemon
                 // Check which offset is valid
                 var val1 = BitConverter.ToInt16(testVal, 0);
                 var val2 = BitConverter.ToInt16(testVal2, 0);
+                Log($"Species selector values: 0x{LairSpeciesSelector:X} = {val1}, 0x{LairSpeciesSelector2:X} = {val2}");
 
-                if (!Enum.IsDefined(typeof(LairSpecies), (ushort)val1))
+                if (detectedSpeciesOffset is uint detected)
+                {
+                    // Use the address found at startup; re-detecting each raid can pick a stale one.
+                    pathOffset = detected;
+                }
+                else if (!Enum.IsDefined(typeof(LairSpecies), (ushort)val1))
                 {
                     pathOffset = LairSpeciesSelector2;
                 }
@@ -314,6 +324,31 @@ namespace SysBot.Pokemon
 
                     // Wait for injection to take effect
                     await Task.Delay(1_000, token).ConfigureAwait(false);
+
+                    // Read it back so a failed write doesn't silently start the wrong boss.
+                    var verified = false;
+                    for (var attempt = 0; attempt < 3 && !verified; attempt++)
+                    {
+                        var check = await Connection.ReadBytesAsync(pathOffset, 2, token).ConfigureAwait(false);
+                        if (BitConverter.ToUInt16(check, 0) == (ushort)requestedSpecies)
+                        {
+                            verified = true;
+                            break;
+                        }
+
+                        Log($"Species at 0x{pathOffset:X} reads {BitConverter.ToUInt16(check, 0)}, expected {(ushort)requestedSpecies}. Re-injecting (attempt {attempt + 1}/3)...");
+                        await Connection.WriteBytesAsync(wantedPath, pathOffset, token).ConfigureAwait(false);
+                        await Task.Delay(1_000, token).ConfigureAwait(false);
+                    }
+
+                    // Last resort for this raid only: also write the other known selector. The saved address is left unchanged.
+                    if (!verified && detectedSpeciesOffset != null)
+                    {
+                        var other = pathOffset == LairSpeciesSelector ? LairSpeciesSelector2 : LairSpeciesSelector;
+                        Log($"Could not confirm species at 0x{pathOffset:X}. Also injecting at 0x{other:X} for this raid.");
+                        await Connection.WriteBytesAsync(wantedPath, other, token).ConfigureAwait(false);
+                        await Task.Delay(1_000, token).ConfigureAwait(false);
+                    }
                 }
             }
             catch (Exception ex)

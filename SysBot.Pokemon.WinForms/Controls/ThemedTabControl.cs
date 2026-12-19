@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -12,6 +13,8 @@ namespace SysBot.Pokemon.WinForms
         private const int WM_PAINT = 0x000F;
         private bool _darkMode;
 
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool DarkMode
         {
             get => _darkMode;

@@ -1,19 +1,19 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFrameworks>net47</TargetFrameworks>
+    <TargetFrameworks>net10.0-windows</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
     <PackageId>SysBot.Pokemon.WinForms</PackageId>
     <Company>Klwaf.net</Company>
     <Authors>Crab</Authors>
     <Product>SWSH RaidBot</Product>
-    <Description>Nintendo Switch Pokémon Bot Manager</Description>
+    <Description>Nintendo Switch Pok�mon Bot Manager</Description>
     <ApplicationIcon>icon.ico</ApplicationIcon>
     <StartupObject>SysBot.Pokemon.WinForms.Program</StartupObject>
     <AssemblyName>SWSH RaidBot</AssemblyName>
-    <LangVersion>9</LangVersion>
-    <Version>1.0.2</Version>
+    <LangVersion>14</LangVersion>
+    <Version>1.0.3</Version>
     <Nullable>enable</Nullable>
     <Platforms>x64</Platforms>
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
@@ -29,31 +29,18 @@
 
   <ItemGroup>
     <Content Include="icon.ico" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Costura.Fody" Version="5.7.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive; compile</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="PKHeX.Core" Version="22.6.26" />
-    <PackageReference Include="System.Resources.Extensions" Version="6.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\SysBot.Base\SysBot.Base.csproj" />
     <ProjectReference Include="..\SysBot.Pokemon.Discord\SysBot.Pokemon.Discord.csproj" />
     <ProjectReference Include="..\SysBot.Pokemon\SysBot.Pokemon.csproj" />
-  </ItemGroup>
-
-  <ItemGroup Condition="$(TargetFramework.StartsWith('net4'))">
-    <Reference Include="PKHeX.Drawing">
-      <HintPath>deps\PKHeX.Drawing.dll</HintPath>
-    </Reference>
-    <Reference Include="PKHeX.Drawing.PokeSprite">
-      <HintPath>deps\PKHeX.Drawing.PokeSprite.dll</HintPath>
-    </Reference>
   </ItemGroup>
 
   <ItemGroup>
