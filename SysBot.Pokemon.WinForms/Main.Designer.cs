@@ -30,7 +30,7 @@ namespace SysBot.Pokemon.WinForms
         /// </summary>
         private void InitializeComponent()
         {
-            this.TC_Main = new System.Windows.Forms.TabControl();
+            this.TC_Main = new SysBot.Pokemon.WinForms.ThemedTabControl();
             this.Tab_Bots = new System.Windows.Forms.TabPage();
             this.CB_Protocol = new System.Windows.Forms.ComboBox();
             this.FLP_Bots = new System.Windows.Forms.FlowLayoutPanel();
@@ -83,9 +83,9 @@ namespace SysBot.Pokemon.WinForms
             // 
             this.CB_Protocol.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CB_Protocol.FormattingEnabled = true;
-            this.CB_Protocol.Location = new System.Drawing.Point(248, 5);
+            this.CB_Protocol.Location = new System.Drawing.Point(260, 6);
             this.CB_Protocol.Name = "CB_Protocol";
-            this.CB_Protocol.Size = new System.Drawing.Size(58, 21);
+            this.CB_Protocol.Size = new System.Drawing.Size(70, 23);
             this.CB_Protocol.TabIndex = 10;
             this.CB_Protocol.SelectedIndexChanged += new System.EventHandler(this.CB_Protocol_SelectedIndexChanged);
             // 
@@ -95,19 +95,19 @@ namespace SysBot.Pokemon.WinForms
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.FLP_Bots.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.FLP_Bots.Location = new System.Drawing.Point(0, 32);
+            this.FLP_Bots.Location = new System.Drawing.Point(0, 36);
             this.FLP_Bots.Margin = new System.Windows.Forms.Padding(0);
             this.FLP_Bots.Name = "FLP_Bots";
-            this.FLP_Bots.Size = new System.Drawing.Size(545, 333);
+            this.FLP_Bots.Size = new System.Drawing.Size(545, 329);
             this.FLP_Bots.TabIndex = 9;
             this.FLP_Bots.Resize += new System.EventHandler(this.FLP_Bots_Resize);
             // 
             // TB_IP
             // 
             this.TB_IP.Font = new System.Drawing.Font("Courier New", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TB_IP.Location = new System.Drawing.Point(63, 6);
+            this.TB_IP.Location = new System.Drawing.Point(66, 6);
             this.TB_IP.Name = "TB_IP";
-            this.TB_IP.Size = new System.Drawing.Size(115, 23);
+            this.TB_IP.Size = new System.Drawing.Size(120, 23);
             this.TB_IP.TabIndex = 8;
             this.TB_IP.Text = "192.168.0.1";
             // 
@@ -115,23 +115,24 @@ namespace SysBot.Pokemon.WinForms
             // 
             this.CB_Routine.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CB_Routine.FormattingEnabled = true;
-            this.CB_Routine.Location = new System.Drawing.Point(382, 7);
+            this.CB_Routine.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.CB_Routine.Location = new System.Drawing.Point(336, 6);
             this.CB_Routine.Name = "CB_Routine";
-            this.CB_Routine.Size = new System.Drawing.Size(157, 21);
+            this.CB_Routine.Size = new System.Drawing.Size(203, 23);
             this.CB_Routine.TabIndex = 7;
             this.CB_Routine.SelectedIndexChanged += new System.EventHandler(this.CB_Routine_SelectedIndexChanged);
             // 
             // NUD_Port
             // 
             this.NUD_Port.Font = new System.Drawing.Font("Courier New", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.NUD_Port.Location = new System.Drawing.Point(184, 6);
+            this.NUD_Port.Location = new System.Drawing.Point(192, 6);
             this.NUD_Port.Maximum = new decimal(new int[] {
             65535,
             0,
             0,
             0});
             this.NUD_Port.Name = "NUD_Port";
-            this.NUD_Port.Size = new System.Drawing.Size(58, 23);
+            this.NUD_Port.Size = new System.Drawing.Size(62, 23);
             this.NUD_Port.TabIndex = 6;
             this.NUD_Port.Value = new decimal(new int[] {
             6000,
@@ -141,9 +142,9 @@ namespace SysBot.Pokemon.WinForms
             // 
             // B_New
             // 
-            this.B_New.Location = new System.Drawing.Point(3, 6);
+            this.B_New.Location = new System.Drawing.Point(3, 5);
             this.B_New.Name = "B_New";
-            this.B_New.Size = new System.Drawing.Size(54, 20);
+            this.B_New.Size = new System.Drawing.Size(57, 25);
             this.B_New.TabIndex = 0;
             this.B_New.Text = "Add";
             this.B_New.UseVisualStyleBackColor = true;
@@ -195,18 +196,18 @@ namespace SysBot.Pokemon.WinForms
             this.CB_Theme.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CB_Theme.FormattingEnabled = true;
             this.CB_Theme.Items.AddRange(new object[] { "Light Mode", "Dark Mode" });
-            this.CB_Theme.Location = new System.Drawing.Point(322, 0);
+            this.CB_Theme.Location = new System.Drawing.Point(290, 1);
             this.CB_Theme.Name = "CB_Theme";
-            this.CB_Theme.Size = new System.Drawing.Size(84, 21);
+            this.CB_Theme.Size = new System.Drawing.Size(100, 23);
             this.CB_Theme.TabIndex = 2;
             this.CB_Theme.SelectedIndexChanged += new System.EventHandler(this.CB_Theme_SelectedIndexChanged);
             // 
             // B_Stop
             // 
             this.B_Stop.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.B_Stop.Location = new System.Drawing.Point(477, 0);
+            this.B_Stop.Location = new System.Drawing.Point(473, 0);
             this.B_Stop.Name = "B_Stop";
-            this.B_Stop.Size = new System.Drawing.Size(64, 21);
+            this.B_Stop.Size = new System.Drawing.Size(70, 25);
             this.B_Stop.TabIndex = 4;
             this.B_Stop.Text = "Stop All";
             this.B_Stop.UseVisualStyleBackColor = true;
@@ -215,9 +216,9 @@ namespace SysBot.Pokemon.WinForms
             // B_Start
             // 
             this.B_Start.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.B_Start.Location = new System.Drawing.Point(412, 0);
+            this.B_Start.Location = new System.Drawing.Point(396, 0);
             this.B_Start.Name = "B_Start";
-            this.B_Start.Size = new System.Drawing.Size(59, 21);
+            this.B_Start.Size = new System.Drawing.Size(70, 25);
             this.B_Start.TabIndex = 3;
             this.B_Start.Text = "Start All";
             this.B_Start.UseVisualStyleBackColor = true;
@@ -225,8 +226,9 @@ namespace SysBot.Pokemon.WinForms
             // 
             // Main
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.ClientSize = new System.Drawing.Size(553, 391);
             this.Controls.Add(this.CB_Theme);
             this.Controls.Add(this.B_Stop);
@@ -248,7 +250,7 @@ namespace SysBot.Pokemon.WinForms
         }
 
         #endregion
-        private System.Windows.Forms.TabControl TC_Main;
+        private SysBot.Pokemon.WinForms.ThemedTabControl TC_Main;
         private System.Windows.Forms.TabPage Tab_Bots;
         private System.Windows.Forms.TabPage Tab_Logs;
         private System.Windows.Forms.RichTextBox RTB_Logs;
