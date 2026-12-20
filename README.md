@@ -16,7 +16,9 @@ Check the [Wiki](https://github.com/Manu098vm/Sys-EncounterBot.NET/wiki) for a d
 
 ## Credits
 
-[Manu098vm]([https://github.com/olliz0r](https://github.com/Manu098vm)) Maker of the original programs in here.
+[RandomGuy155](https://github.com/RandomGuy155) Some pointers and code improvements.
+
+[Manu098vm](https://github.com/Manu098vm) Maker of the original programs in here.
 
 [olliz0r](https://github.com/olliz0r) and [berichan](https://github.com/berichan) for [sys-botbase](https://github.com/olliz0r/sys-botbase)
 
